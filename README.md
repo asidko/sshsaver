@@ -125,7 +125,9 @@ SSH Saver is AI-assisted: the code was written with Claude Code, modelled on its
 
 CI builds the APK and tests the SSH code against a real OpenSSH server: key login, host key
 pinning, uploads and name clashes. The Android side (screens, share handling, notifications,
-stored secrets) and password login have no automated tests. If something in the code looks
+stored secrets) and password login have no automated tests. Setup with a key,
+text and file shares, and name clashes were tried on one Android 13 tablet. Password login and
+other devices and Android versions are untested there. If something in the code looks
 wrong, please report it like any other bug.
 
 ## Contributing
