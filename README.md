@@ -18,11 +18,6 @@ A small Android app with one job: put files on your computer or server.
 Share a file, a photo, a link or some text, pick **SSH machine**, and it uploads over SFTP
 in the background. Nothing to install on the machine beyond its SSH server.
 
-<p align="center">
-  <img src="docs/screenshots/home.png" alt="Home screen: Browse files and send, quick-send cards for clipboard, last download and last screenshot, and recent files on the machine" width="480">
-  <br><em>Home screen, shown with sample data.</em>
-</p>
-
 ## What's new in v1.0.0
 
 First release:
@@ -32,18 +27,18 @@ First release:
 - **Recent list** — the 5 newest files in the folder on the machine.
 - **Light and dark** — the app follows the system theme.
 
+## Why
+
+Getting something from a phone to your own machine usually means a cloud drive, a chat
+with yourself, or a file manager with a dozen taps. If the machine already runs SSH, one
+entry in the share menu is enough.
+
 ## Install
 
 You need Android 8.0 or newer.
 
 1. Download `SSHSaver.apk` from the [latest release](https://github.com/asidko/sshsaver/releases/latest).
 2. Open it, and allow your browser or file manager to install unknown apps if Android asks.
-
-To check the download, put `SHA256SUMS` from the same release next to the APK and run:
-
-```sh
-sha256sum -c SHA256SUMS
-```
 
 ## First run
 
@@ -61,12 +56,6 @@ The machine needs an SSH server with SFTP, which OpenSSH includes. On Android, e
 
 Files are uploaded unchanged. Text is saved as `text_<date>-<time>.txt`. If a name is taken,
 the new file becomes `name (1).ext`.
-
-## Why
-
-Getting something from a phone to your own machine usually means a cloud drive, a chat
-with yourself, or a file manager with a dozen taps. If the machine already runs SSH, one
-entry in the share menu is enough.
 
 ## How it compares
 
@@ -108,27 +97,11 @@ test/run.sh       # test the SSH code against a local sshd (needs OpenSSH)
 Without the release key, the APK is signed with a throwaway key. Android won't install it
 over a release copy, so uninstall that one first.
 
-### Architecture
-
-Plain Java, in `app/src/com/sshsaver/`:
-
-- `Ssh` — one SFTP connection: setup, host key pinning, uploads. No Android code, so it is tested on a desktop JVM.
-- `Config` — the stored machine, with encrypted secrets.
-- `ShareActivity` — invisible; takes the share, hands it to the service and closes.
-- `UploadService` — foreground service that sends the files and reports progress.
-- `MainActivity`, `About`, `Ui` — the screens, built in code.
-
 ## About the code
 
-SSH Saver is AI-assisted: the code was written with Claude Code, modelled on its sibling
-[TG Saver](https://github.com/asidko/tgsaver). The author decided what the app does and how it looks.
-
-CI builds the APK and tests the SSH code against a real OpenSSH server: key login, host key
-pinning, uploads and name clashes. The Android side (screens, share handling, notifications,
-stored secrets) and password login have no automated tests. Setup with a key,
-text and file shares, and name clashes were tried on one Android 13 tablet. Password login and
-other devices and Android versions are untested there. If something in the code looks
-wrong, please report it like any other bug.
+SSH Saver is built with plain Java and Android's own tools, with no heavy
+frameworks on top. The only extras inside are two open source libraries,
+which handle the secure connection.
 
 ## Contributing
 
